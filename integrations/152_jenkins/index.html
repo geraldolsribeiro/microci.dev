@@ -5,24 +5,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<link href="../999_pip/" rel="prev"/>
-<link href="../draft_install_notes/" rel="next"/>
-<link href="../assets/favicon.png" rel="icon"/>
+<link href="../151_gitlab/" rel="prev"/>
+<link href="../155_server_configuration_docker_registry/" rel="next"/>
+<link href="../../assets/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
-<title>AGENTS.md — docs/ - microCI Documentation</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<title>🤖 Jenkins integration - microCI Documentation</title>
+<link href="../../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="light-blue" data-md-color-primary="deep-purple" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#agentsmd-docs">
+<a class="md-skip" href="#jenkins-integration">
           Skip to content
         </a>
 </div>
@@ -30,8 +30,8 @@
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
 <nav aria-label="Header" class="md-header__inner md-grid">
-<a aria-label="microCI Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="microCI Documentation">
-<img alt="logo" src="../assets/logo.svg"/>
+<a aria-label="microCI Documentation" class="md-header__button md-logo" data-md-component="logo" href="../.." title="microCI Documentation">
+<img alt="logo" src="../../assets/logo.svg"/>
 </a>
 <label class="md-header__button md-icon" for="__drawer">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
@@ -46,7 +46,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              AGENTS.md — docs/
+              🤖 Jenkins integration
             
           </span>
 </div>
@@ -102,8 +102,8 @@
 <div class="md-sidebar__inner">
 <nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="microCI Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="microCI Documentation">
-<img alt="logo" src="../assets/logo.svg"/>
+<a aria-label="microCI Documentation" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="microCI Documentation">
+<img alt="logo" src="../../assets/logo.svg"/>
 </a>
     microCI Documentation
   </label>
@@ -119,7 +119,7 @@
 </div>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="..">
+<a class="md-nav__link" href="../..">
 <span class="md-ellipsis">
     
   
@@ -131,7 +131,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../100_sovereignty/">
+<a class="md-nav__link" href="../../100_sovereignty/">
 <span class="md-ellipsis">
     
   
@@ -143,7 +143,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../101_what_microci_does/">
+<a class="md-nav__link" href="../../101_what_microci_does/">
 <span class="md-ellipsis">
     
   
@@ -155,7 +155,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../110_install/">
+<a class="md-nav__link" href="../../110_install/">
 <span class="md-ellipsis">
     
   
@@ -167,7 +167,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../111_quick_start/">
+<a class="md-nav__link" href="../../111_quick_start/">
 <span class="md-ellipsis">
     
   
@@ -179,7 +179,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../113_environment_variables/">
+<a class="md-nav__link" href="../../113_environment_variables/">
 <span class="md-ellipsis">
     
   
@@ -191,7 +191,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../120_help/">
+<a class="md-nav__link" href="../../120_help/">
 <span class="md-ellipsis">
     
   
@@ -203,7 +203,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../121_activity_diagram/">
+<a class="md-nav__link" href="../../121_activity_diagram/">
 <span class="md-ellipsis">
     
   
@@ -214,6 +214,89 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../160_ai_agent_skill/">
+<span class="md-ellipsis">
+    
+  
+    AI agent skill: microci-pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../300_config_display/">
+<span class="md-ellipsis">
+    
+  
+    Running graphical application inside docker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../999_pip/">
+<span class="md-ellipsis">
+    
+  
+    Pip the Pipeline Ant
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../draft_install_notes/">
+<span class="md-ellipsis">
+    
+  
+    Draft notes for installation docs
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../draft_install_platforms/">
+<span class="md-ellipsis">
+    
+  
+    Draft notes for install platforms
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_14" type="checkbox"/>
+<label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_14_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
 <a class="md-nav__link" href="../150_github/">
 <span class="md-ellipsis">
@@ -238,8 +321,20 @@
   </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../152_jenkins/">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    🤖 Jenkins integration
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
 <span class="md-ellipsis">
     
   
@@ -249,6 +344,23 @@
     
   </span>
 </a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#suggested-structure">
+<span class="md-ellipsis">
+      
+        Suggested structure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="../155_server_configuration_docker_registry/">
@@ -286,171 +398,12 @@
   </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../160_ai_agent_skill/">
-<span class="md-ellipsis">
-    
-  
-    AI agent skill: microci-pipeline
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../200_plugins/">
-<span class="md-ellipsis">
-    
-  
-    Plugins
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../300_config_display/">
-<span class="md-ellipsis">
-    
-  
-    Running graphical application inside docker
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../999_pip/">
-<span class="md-ellipsis">
-    
-  
-    Pip the Pipeline Ant
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--active">
-<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
-<label class="md-nav__link md-nav__link--active" for="__toc">
-<span class="md-ellipsis">
-    
-  
-    AGENTS.md — docs/
-  
-
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<a class="md-nav__link md-nav__link--active" href="./">
-<span class="md-ellipsis">
-    
-  
-    AGENTS.md — docs/
-  
-
-    
-  </span>
-</a>
-<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
-<label class="md-nav__title" for="__toc">
-<span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#file-conventions">
-<span class="md-ellipsis">
-      
-        File conventions
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#what-is-generated-never-edit">
-<span class="md-ellipsis">
-      
-        What is generated (never edit)
-      
-    </span>
-</a>
-<nav aria-label="What is generated (never edit)" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#readmemd-regeneration">
-<span class="md-ellipsis">
-      
-        README.md regeneration
-      
-    </span>
-</a>
-</li>
 </ul>
 </nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#discoverability-checklist">
-<span class="md-ellipsis">
-      
-        Discoverability checklist
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#markdown-style">
-<span class="md-ellipsis">
-      
-        Markdown style
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#verifying-links">
-<span class="md-ellipsis">
-      
-        Verifying links
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../draft_install_notes/">
-<span class="md-ellipsis">
-    
-  
-    Draft notes for installation docs
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../draft_install_platforms/">
-<span class="md-ellipsis">
-    
-  
-    Draft notes for install platforms
-  
-
-    
-  </span>
-</a>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_22" type="checkbox"/>
-<label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_15" type="checkbox"/>
+<label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -461,8 +414,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_22_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_22">
+<nav aria-expanded="false" aria-labelledby="__nav_15_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_15">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -472,7 +425,19 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/210_plugin_bash/">
+<a class="md-nav__link" href="../../plugins/">
+<span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../plugins/210_plugin_bash/">
 <span class="md-ellipsis">
     
   
@@ -484,7 +449,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/211_plugin_skip/">
+<a class="md-nav__link" href="../../plugins/211_plugin_skip/">
 <span class="md-ellipsis">
     
   
@@ -496,7 +461,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/212_plugin_fetch/">
+<a class="md-nav__link" href="../../plugins/212_plugin_fetch/">
 <span class="md-ellipsis">
     
   
@@ -508,7 +473,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/220_plugin_git_deploy/">
+<a class="md-nav__link" href="../../plugins/220_plugin_git_deploy/">
 <span class="md-ellipsis">
     
   
@@ -520,7 +485,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/221_plugin_git_publish/">
+<a class="md-nav__link" href="../../plugins/221_plugin_git_publish/">
 <span class="md-ellipsis">
     
   
@@ -532,7 +497,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/230_plugin_mkdocs_material/">
+<a class="md-nav__link" href="../../plugins/230_plugin_mkdocs_material/">
 <span class="md-ellipsis">
     
   
@@ -544,7 +509,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/231_plugin_mkdocs_material_config/">
+<a class="md-nav__link" href="../../plugins/231_plugin_mkdocs_material_config/">
 <span class="md-ellipsis">
     
   
@@ -556,7 +521,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/232_plugin_pandoc/">
+<a class="md-nav__link" href="../../plugins/232_plugin_pandoc/">
 <span class="md-ellipsis">
     
   
@@ -568,7 +533,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/233_plugin_beamer/">
+<a class="md-nav__link" href="../../plugins/233_plugin_beamer/">
 <span class="md-ellipsis">
     
   
@@ -580,7 +545,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/234_plugin_plantuml/">
+<a class="md-nav__link" href="../../plugins/234_plugin_plantuml/">
 <span class="md-ellipsis">
     
   
@@ -592,7 +557,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/235_plugin_pikchr/">
+<a class="md-nav__link" href="../../plugins/235_plugin_pikchr/">
 <span class="md-ellipsis">
     
   
@@ -604,7 +569,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/236_plugin_docmd/">
+<a class="md-nav__link" href="../../plugins/236_plugin_docmd/">
 <span class="md-ellipsis">
     
   
@@ -616,7 +581,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/237_plugin_doxygen/">
+<a class="md-nav__link" href="../../plugins/237_plugin_doxygen/">
 <span class="md-ellipsis">
     
   
@@ -628,7 +593,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/238_plugin_asciidoc/">
+<a class="md-nav__link" href="../../plugins/238_plugin_asciidoc/">
 <span class="md-ellipsis">
     
   
@@ -640,7 +605,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/240_plugin_clang-format/">
+<a class="md-nav__link" href="../../plugins/240_plugin_clang-format/">
 <span class="md-ellipsis">
     
   
@@ -652,7 +617,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/241_plugin_clang-format_config/">
+<a class="md-nav__link" href="../../plugins/241_plugin_clang-format_config/">
 <span class="md-ellipsis">
     
   
@@ -664,7 +629,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/241_plugin_cpp/">
+<a class="md-nav__link" href="../../plugins/241_plugin_cpp/">
 <span class="md-ellipsis">
     
   
@@ -676,7 +641,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/242_plugin_clang-tidy/">
+<a class="md-nav__link" href="../../plugins/242_plugin_clang-tidy/">
 <span class="md-ellipsis">
     
   
@@ -688,7 +653,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/243_plugin_cppcheck/">
+<a class="md-nav__link" href="../../plugins/243_plugin_cppcheck/">
 <span class="md-ellipsis">
     
   
@@ -700,7 +665,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/244_plugin_flawfinder/">
+<a class="md-nav__link" href="../../plugins/244_plugin_flawfinder/">
 <span class="md-ellipsis">
     
   
@@ -712,7 +677,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/250_plugin_jfrog/">
+<a class="md-nav__link" href="../../plugins/250_plugin_jfrog/">
 <span class="md-ellipsis">
     
   
@@ -724,7 +689,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/251_plugin_minio/">
+<a class="md-nav__link" href="../../plugins/251_plugin_minio/">
 <span class="md-ellipsis">
     
   
@@ -736,7 +701,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/252_plugin_npm/">
+<a class="md-nav__link" href="../../plugins/252_plugin_npm/">
 <span class="md-ellipsis">
     
   
@@ -748,7 +713,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/253_plugin_raspberry_pico/">
+<a class="md-nav__link" href="../../plugins/253_plugin_raspberry_pico/">
 <span class="md-ellipsis">
     
   
@@ -760,7 +725,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/254_plugin_cpp_compiler/">
+<a class="md-nav__link" href="../../plugins/254_plugin_cpp_compiler/">
 <span class="md-ellipsis">
     
   
@@ -772,7 +737,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/255_plugin_mermaid/">
+<a class="md-nav__link" href="../../plugins/255_plugin_mermaid/">
 <span class="md-ellipsis">
     
   
@@ -784,7 +749,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/256_plugin_docker_build/">
+<a class="md-nav__link" href="../../plugins/256_plugin_docker_build/">
 <span class="md-ellipsis">
     
   
@@ -796,7 +761,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/257_plugin_vhdl-format/">
+<a class="md-nav__link" href="../../plugins/257_plugin_vhdl-format/">
 <span class="md-ellipsis">
     
   
@@ -808,7 +773,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/258_plugin_template/">
+<a class="md-nav__link" href="../../plugins/258_plugin_template/">
 <span class="md-ellipsis">
     
   
@@ -820,7 +785,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/259_plugin_poppler/">
+<a class="md-nav__link" href="../../plugins/259_plugin_poppler/">
 <span class="md-ellipsis">
     
   
@@ -832,7 +797,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/260_plugin_golang/">
+<a class="md-nav__link" href="../../plugins/260_plugin_golang/">
 <span class="md-ellipsis">
     
   
@@ -844,7 +809,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/261_plugin_default_docker_images/">
+<a class="md-nav__link" href="../../plugins/261_plugin_default_docker_images/">
 <span class="md-ellipsis">
     
   
@@ -856,7 +821,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../plugins/299_plugin_unsafe/">
+<a class="md-nav__link" href="../../plugins/299_plugin_unsafe/">
 <span class="md-ellipsis">
     
   
@@ -871,8 +836,8 @@
 </nav>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_23" type="checkbox"/>
-<label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_16" type="checkbox"/>
+<label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -883,8 +848,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_23_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_23">
+<nav aria-expanded="false" aria-labelledby="__nav_16_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_16">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -894,7 +859,7 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="../snippets/common-fields/">
+<a class="md-nav__link" href="../../snippets/common-fields/">
 <span class="md-ellipsis">
     
   
@@ -909,8 +874,8 @@
 </nav>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_24" type="checkbox"/>
-<label class="md-nav__link" for="__nav_24" id="__nav_24_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_17" type="checkbox"/>
+<label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -921,8 +886,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_24_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_24">
+<nav aria-expanded="false" aria-labelledby="__nav_17_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_17">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -932,7 +897,7 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="../tutorial/tutorial_mkdocs_material_local/">
+<a class="md-nav__link" href="../../tutorial/tutorial_mkdocs_material_local/">
 <span class="md-ellipsis">
     
   
@@ -944,7 +909,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../tutorial/tutorial_mkdocs_material_servidor/">
+<a class="md-nav__link" href="../../tutorial/tutorial_mkdocs_material_servidor/">
 <span class="md-ellipsis">
     
   
@@ -973,59 +938,10 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#file-conventions">
+<a class="md-nav__link" href="#suggested-structure">
 <span class="md-ellipsis">
       
-        File conventions
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#what-is-generated-never-edit">
-<span class="md-ellipsis">
-      
-        What is generated (never edit)
-      
-    </span>
-</a>
-<nav aria-label="What is generated (never edit)" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#readmemd-regeneration">
-<span class="md-ellipsis">
-      
-        README.md regeneration
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#discoverability-checklist">
-<span class="md-ellipsis">
-      
-        Discoverability checklist
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#markdown-style">
-<span class="md-ellipsis">
-      
-        Markdown style
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#verifying-links">
-<span class="md-ellipsis">
-      
-        Verifying links
+        Suggested structure
       
     </span>
 </a>
@@ -1037,107 +953,20 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="agentsmd-docs">AGENTS.md — docs/</h1>
-<p>Guidance for AI coding agents working on the microCI documentation.
-General repository conventions (build, tests, generated files) live in the
-root <a href="../AGENTS.md"><code>../AGENTS.md</code></a>; this file covers <code>docs/</code> only.
-This file is excluded from the MkDocs site build (see <code>exclude:</code> in
-<code>../../mkdocs.yml</code>).</p>
-<h2 id="file-conventions">File conventions</h2>
+<h1 id="jenkins-integration">🤖 Jenkins integration</h1>
+<blockquote>
+<p>Placeholder.</p>
+</blockquote>
+<p>Document how to run microCI from Jenkins, including workspace checkout, binary download, SSH setup, and script execution.</p>
+<h2 id="suggested-structure">Suggested structure</h2>
 <ul>
-<li>Pages are numbered: <code>NNN_topic.md</code>, sorted by number. Keep existing
-  numbering stable; pick the next free number in the right range when adding.</li>
-<li>Root <code>docs/</code>: <code>1xx</code> core concepts, <code>15x</code>/<code>16x</code> integrations &amp; skills,
-    <code>200_plugins.md</code> (the plugin index table), <code>3xx</code>/<code>999</code> config pages.</li>
-<li><code>docs/plugins/</code> — one page per plugin and plugin reference pages:
-    <code>NNN_plugin_&lt;name&gt;.md</code> (<code>21x</code>–<code>25x</code> plugins, <code>26x</code> reference pages such
-    as default docker images, <code>29x</code> misc such as <code>unsafe</code>).</li>
-<li><code>docs/snippets/</code> holds shared Markdown chunks included with
-  <code>pymdownx.snippets</code> (e.g. <code>common-fields.md</code>). Edit the snippet, never
-  an expanded copy.</li>
-<li>Do not name non-plugin pages <code>NNN_plugin_*.md</code> inside <code>docs/plugins/</code>:
-  <code>docs/Makefile</code> globs <code>plugins/???_plugin_*.md</code> and turns every match into
-  <code>../help/&lt;name&gt;.txt</code>.</li>
-<li>No <code>nav:</code> exists in <code>mkdocs.yml</code>; the file tree is automatic (the
-  <code>plugins/</code> folder renders as its own nav section), so new pages need no
-  nav registration — but they must be discoverable (see below).</li>
-<li>Cross-folder links: from <code>docs/plugins/</code> pages, links to root docs need a
-  <code>../</code> prefix; links between plugin pages stay plain relative names.</li>
+<li>job trigger</li>
+<li>agent image or node</li>
+<li>download microCI</li>
+<li>prepare SSH keys and known hosts</li>
+<li>run <code>microCI | bash</code></li>
+<li>archive artifacts</li>
 </ul>
-<h2 id="what-is-generated-never-edit">What is generated (never edit)</h2>
-<table>
-<thead>
-<tr>
-<th>Generated artifact</th>
-<th>Produced from / by</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>../help/*.txt</code></td>
-<td><code>docs/NNN_plugin_&lt;name&gt;.md</code> via <code>make -C docs</code></td>
-</tr>
-<tr>
-<td><code>docs/120_help.md</code></td>
-<td><code>microCI --help</code> output, generated by <code>docs/Makefile</code></td>
-</tr>
-<tr>
-<td><code>../../README.md</code></td>
-<td><code>docs/index.md</code> (sed transform, see below)</td>
-</tr>
-<tr>
-<td><code>../site/</code></td>
-<td>MkDocs build of <code>docs/</code></td>
-</tr>
-</tbody>
-</table>
-<p>After editing docs: <code>make -C docs clean &amp;&amp; make -C docs</code>, then
-<code>make -C src</code> (help text is embedded into the binary via <code>xxd</code>). Always
-commit regenerated <code>help/*.txt</code> and <code>include/help/*.hpp</code> together with the
-doc sources they came from.</p>
-<h3 id="readmemd-regeneration">README.md regeneration</h3>
-<p><code>README.md</code> is derived from <code>docs/index.md</code> with the pipeline's exact
-transform (<code>.microCI.yml</code>, "Configure Github pages and README"). Any change
-to <code>index.md</code> must be propagated:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>cat<span class="w"> </span>docs/index.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s#](images/#](docs/images/#'</span><span class="w"> </span><span class="se">\</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s#](160_ai_agent_skill.md)#](docs/160_ai_agent_skill.md)#'</span><span class="w"> </span>&gt;<span class="w"> </span>README.md
-</code></pre></div>
-<p>Commit <code>docs/index.md</code> and <code>README.md</code> in the same commit.</p>
-<h2 id="discoverability-checklist">Discoverability checklist</h2>
-<p>When adding a docs page:</p>
-<ol>
-<li>Link it from <code>docs/index.md</code> (and from <code>docs/200_plugins.md</code> if it is a
-   plugin page) — nothing else indexes pages automatically.</li>
-<li>If it is a <code>--help</code> topic, register it in <code>src/main.cpp</code>
-   (<code>#include "help/&lt;name&gt;.hpp"</code> + <code>MICROCI_HELP(&lt;name&gt;);</code>).</li>
-<li>Regenerate <code>README.md</code> if <code>index.md</code> changed.</li>
-</ol>
-<h2 id="markdown-style">Markdown style</h2>
-<ul>
-<li>Tables must be legible in a terminal preview. Glow wraps at 100 columns:
-  <code>glow -s docs/glow-dracula.json -w 100 &lt;file&gt;</code>.</li>
-<li><strong>Column widths are measured on the visible text</strong>: a link counts as its
-  label, not its <code>](url)</code> target. Keep max visible width ≤ 100 columns.
-  Measure with:</li>
-</ul>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>awk<span class="w"> </span><span class="s1">'/^\|/ { raw=length($0); tmp=$0; vis=raw;</span>
-<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="s1">      while (match(tmp, /\]\([^)]*\)/)) { vis-=RLENGTH; tmp=substr(tmp,RSTART+RLENGTH) }</span>
-<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="s1">      if (vis&gt;m) { m=vis; l=NR } } END { print m, "at line", l }'</span><span class="w"> </span>&lt;file&gt;
-</code></pre></div>
-<ul>
-<li>Parameter tables use two columns (<code>| Field | Description |</code>); no <code>&lt;br&gt;</code>
-  inside cells; uniform padding only.</li>
-<li>Examples: real per-plugin values; always mark default vs. example; prefer
-  plain YAML chunks over box-drawing diagrams.</li>
-<li>Marketing/overview copy must be honest: verify every claim against the
-  repo (docs <em>and</em> C++ parsers — the parser is authoritative for key names
-  and behavior) before asserting it; drop anything unverifiable.</li>
-</ul>
-<h2 id="verifying-links">Verifying links</h2>
-<p>Check that every relative link in a page resolves before committing:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>grep<span class="w"> </span>-oP<span class="w"> </span><span class="s1">'\]\(\K[^)#]+'</span><span class="w"> </span>&lt;file&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">  </span><span class="o">[</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"docs/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"MISSING: </span><span class="nv">$f</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
-</code></pre></div>
 </article>
 </div>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
@@ -1161,7 +990,7 @@ to <code>index.md</code> must be propagated:</p>
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
 </body>
 </html>
