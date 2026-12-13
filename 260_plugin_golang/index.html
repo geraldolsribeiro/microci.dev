@@ -1113,7 +1113,7 @@ so no custom image is required.</p>
 <td><code>envs</code></td>
 <td style="text-align: right;">map</td>
 <td style="text-align: right;">no</td>
-<td>Environment variables for the container.</td>
+<td>Environment variables for the container. Override predefined vars here.</td>
 </tr>
 <tr>
 <td><code>run_as</code></td>
@@ -1149,6 +1149,16 @@ so no custom image is required.</p>
 <ul>
 <li>Commands run in <code>/microci_workspace</code> (the mounted repository) via <code>/bin/bash</code>.</li>
 <li>Lines starting with <code>#</code> in the <code>bash</code> block are ignored.</li>
+<li><code>GOPATH=/tmp/gopath</code>, <code>GOCACHE=/tmp/gocache</code>, <code>HOME=/tmp</code> and <code>PATH</code>
+  (prefixed with <code>/tmp/gopath/bin</code>) are predefined so the go toolchain and
+  third-party tools work even when the step runs as a non-root user (the
+  image defaults are not writable in that case). This enables
+  <code>go install github.com/kisielk/errcheck@latest</code> followed by <code>errcheck ./...</code>
+  without extra configuration. Override any of them with the <code>envs</code> key.</li>
+<li><code>errcheck</code> exits with 0 when no silently ignored errors are found and with
+  a non-zero status otherwise. That failure is intentional: it means the code
+  has unchecked error returns and the pipeline <strong>should</strong> fail until they are
+  handled.</li>
 <li>By default the container runs with <code>--network none</code>; set <code>network</code> if the
   step needs to download modules.</li>
 </ul>
