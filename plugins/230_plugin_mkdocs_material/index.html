@@ -1211,8 +1211,8 @@
 Use it when documentation should be part of the same portable pipeline as the code and release process.</p>
 <h2 id="features">Features</h2>
 <ul>
-<li><strong>Build</strong> — generates the static HTML site from <code>docs/</code> + <code>mkdocs.yml</code> (site output <code>site/</code>).</li>
-<li><strong>Serve</strong> — runs the local preview server (<code>mkdocs serve</code>), publishing <code>&lt;port&gt;:8000</code> and serving on <code>0.0.0.0</code>.</li>
+<li><strong>Build</strong> — generates the static HTML site from <code>docs/</code> + <code>mkdocs.yml</code> (default output folder is <code>site/</code>).</li>
+<li><strong>Serve</strong> — runs the local preview server (<code>mkdocs serve</code>) <code>localhost:8000</code>.</li>
 </ul>
 <h2 id="setup-and-configuration">Setup and configuration</h2>
 <p>Add a pipeline step in <code>.microCI.yml</code> and configure the <code>mkdocs_material</code> plugin under <code>plugin</code>.</p>
@@ -1231,11 +1231,11 @@ Use it when documentation should be part of the same portable pipeline as the co
 </tr>
 <tr>
 <td><code>action</code></td>
-<td>string, optional. mkdocs action (default <code>build</code>). <code>serve</code> runs <code>mkdocs serve --dev-addr=0.0.0.0:8000</code>; free-form actions are passed through verbatim, e.g. <code>build --site-dir nome_da_pasta</code>.</td>
+<td>string, optional. mkdocs action (default <code>build</code>). <code>serve</code> runs <code>mkdocs serve --dev-addr=0.0.0.0:8000</code>; free-form actions are passed through verbatim, e.g. <code>build --site-dir folder_name</code>.</td>
 </tr>
 <tr>
 <td><code>port</code></td>
-<td>string, optional. Local port published by the container (default <code>8000</code>).</td>
+<td>integer, optional. Local port published by the container (default <code>8000</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -1248,32 +1248,39 @@ Use it when documentation should be part of the same portable pipeline as the co
 </ul>
 <h2 id="example">Example</h2>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="nt">steps</span><span class="p">:</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Build</span><span class="nv"> </span><span class="s">documentation"</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Description</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">step"</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="nt">docker</span><span class="p">:</span><span class="w"> </span><span class="s">"intmain/microci_mkdocs_material:0.4"</span><span class="w">  </span><span class="c1"># default image for this plugin</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">host</span><span class="w">                                  </span><span class="c1"># default network for this plugin</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="nt">envs</span><span class="p">:</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">      </span><span class="nt">MY_VAR</span><span class="p">:</span><span class="w"> </span><span class="s">"value"</span><span class="w">                              </span><span class="c1"># example environment variable</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"mkdocs_material"</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"build"</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Build</span><span class="nv"> </span><span class="s">HTML</span><span class="nv"> </span><span class="s">documentation"</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Build</span><span class="nv"> </span><span class="s">project</span><span class="nv"> </span><span class="s">documentation"</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span>
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"mkdocs_material"</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"build"</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Documentation</span><span class="nv"> </span><span class="s">preview</span><span class="nv"> </span><span class="s">http://localhost:8000</span><span class="nv"> </span><span class="s">(Ctrl+C</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">stop)"</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Serve</span><span class="nv"> </span><span class="s">documentation</span><span class="nv"> </span><span class="s">preview</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">port</span><span class="nv"> </span><span class="s">8000"</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="nt">only</span><span class="p">:</span><span class="w"> </span><span class="s">"serve"</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"mkdocs_material"</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"serve"</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Publish</span><span class="nv"> </span><span class="s">documentation"</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Publish</span><span class="nv"> </span><span class="s">documentation</span><span class="nv"> </span><span class="s">using</span><span class="nv"> </span><span class="s">git"</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">    </span><span class="nt">ssh</span><span class="p">:</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="w">      </span><span class="nt">copy_from</span><span class="p">:</span><span class="w"> </span><span class="s">"${HOME}/.ssh"</span>
+<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="w">      </span><span class="nt">copy_to</span><span class="p">:</span><span class="w"> </span><span class="s">"/root/.ssh"</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span>
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"git_publish"</span>
+<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="w">      </span><span class="nt">git_url</span><span class="p">:</span><span class="w"> </span><span class="s">"ssh://git@someurl.com/site.git"</span>
+<a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="w">      </span><span class="nt">copy_to</span><span class="p">:</span><span class="w"> </span><span class="s">"/deploy"</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="w">      </span><span class="nt">copy_from</span><span class="p">:</span><span class="w"> </span><span class="s">"site"</span>
+<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="w">      </span><span class="nt">clean_before</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <p>Build into a custom folder:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="nt">steps</span><span class="p">:</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Build</span><span class="nv"> </span><span class="s">documentation"</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span>
 <a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"mkdocs_material"</span>
-<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"build</span><span class="nv"> </span><span class="s">--site-dir</span><span class="nv"> </span><span class="s">nome_da_pasta"</span>
-</code></pre></div>
-<p>Local preview:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nt">steps</span><span class="p">:</span>
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Launch</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">documentation</span><span class="nv"> </span><span class="s">server</span><span class="nv"> </span><span class="s">127.0.0.1:8000"</span>
-<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="nt">only</span><span class="p">:</span><span class="w"> </span><span class="s">"serve"</span>
-<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">host</span>
-<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span>
-<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"mkdocs_material"</span>
-<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"serve"</span>
-<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"build</span><span class="nv"> </span><span class="s">--site-dir</span><span class="nv"> </span><span class="s">folder_name"</span>
 </code></pre></div>
 <h2 id="notes">Notes</h2>
 <ul>
@@ -1283,15 +1290,15 @@ Use it when documentation should be part of the same portable pipeline as the co
 <p>All microCI steps share the same set of common fields. These are <strong>not plugin-specific</strong>: they apply
 to every plugin and are documented once in the shared snippet so each plugin page stays focused on its own parameters.</p>
 <h4 id="structure">Structure</h4>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="nn">---</span>
-<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="nt">docker</span><span class="p">:</span><span class="w"> </span><span class="s">"debian:stable-slim"</span><span class="w">    </span><span class="c1"># optional global default image for all steps</span>
-<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="nt">envs</span><span class="p">:</span><span class="w">                           </span><span class="c1"># optional global env vars (map)</span>
-<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="nt">steps</span><span class="p">:</span><span class="w">                          </span><span class="c1"># required; a list of steps</span>
-<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Step</span><span class="nv"> </span><span class="s">title"</span><span class="w">          </span><span class="c1"># required; unique-ish human label</span>
-<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"..."</span><span class="w">          </span><span class="c1"># optional</span>
-<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span><span class="w">                     </span><span class="c1"># required</span>
-<a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;plugin&gt;</span><span class="w">            </span><span class="c1"># required; exact plugin id string</span>
-<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">      </span><span class="c1"># ... plugin-specific fields (read the plugin page!)</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nn">---</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="nt">docker</span><span class="p">:</span><span class="w"> </span><span class="s">"debian:stable-slim"</span><span class="w">    </span><span class="c1"># optional global default image for all steps</span>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="nt">envs</span><span class="p">:</span><span class="w">                           </span><span class="c1"># optional global env vars (map)</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="nt">steps</span><span class="p">:</span><span class="w">                          </span><span class="c1"># required; a list of steps</span>
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Step</span><span class="nv"> </span><span class="s">title"</span><span class="w">          </span><span class="c1"># required; unique-ish human label</span>
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"..."</span><span class="w">          </span><span class="c1"># optional</span>
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">    </span><span class="nt">plugin</span><span class="p">:</span><span class="w">                     </span><span class="c1"># required</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;plugin&gt;</span><span class="w">            </span><span class="c1"># required; exact plugin id string</span>
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">      </span><span class="c1"># ... plugin-specific fields (read the plugin page!)</span>
 </code></pre></div>
 <h4 id="step-level-common-fields">Step-level common fields</h4>
 <table>
@@ -1304,51 +1311,51 @@ to every plugin and are documented once in the shared snippet so each plugin pag
 <tbody>
 <tr>
 <td><code>name</code></td>
-<td>string; required. Shown by <code>microCI -l</code>, used in logs</td>
+<td>required. Step name shown by <code>microCI -l</code>, used in logs</td>
 </tr>
 <tr>
 <td><code>description</code></td>
-<td>string. Free text, stored in the observability db</td>
+<td>optional. Step description</td>
 </tr>
 <tr>
 <td><code>docker</code></td>
-<td>string; default global <code>docker:</code> or <code>debian:stable-slim</code>. Image used for the step container</td>
+<td>optional. Docker image used by the step.</td>
 </tr>
 <tr>
 <td><code>network</code></td>
-<td><code>none</code> | <code>bridge</code> | <code>host</code>; default <code>none</code>. <code>bridge</code>/<code>host</code> when the step needs network (fetch, apt, git push)</td>
+<td>optional. Network visibility. <code>none</code> | <code>bridge</code> | <code>host</code>; default <code>none</code>.</td>
 </tr>
 <tr>
 <td><code>run_as</code></td>
-<td><code>root</code> | <code>user</code>; default <code>user</code> in templates. User id inside the container</td>
+<td>optional. User id inside the container. <code>root</code> | <code>user</code>; default <code>user</code>.</td>
 </tr>
 <tr>
 <td><code>uid</code> / <code>gid</code></td>
-<td>string; default host <code>$(id -u)</code> / <code>$(id -g)</code>. Custom ownership for outputs</td>
+<td>optional. Custom ownership for outputs. Default host <code>$(id -u)</code> / <code>$(id -g)</code>.</td>
 </tr>
 <tr>
 <td><code>envs</code></td>
-<td>map. Values may reference <code>${VAR}</code> from <code>.env</code>, <code>.env.yml</code> or <code>$HOME/.microCI.env</code></td>
+<td>optional. Environment variables. Values may reference <code>${VAR}</code> from files: <code>.env</code>, <code>.env.yml</code> or <code>$HOME/.microCI.env</code></td>
 </tr>
 <tr>
 <td><code>volumes</code></td>
-<td>list of <code>{source, destination, mode}</code>. <code>mode: rw</code> (or ro); host paths mounted in the container</td>
+<td>optional. List of <code>{source, destination, mode}</code>. Host paths mounted in the container. <code>mode:</code> shall be <code>rw</code> or <code>ro</code>.</td>
 </tr>
 <tr>
 <td><code>devices</code></td>
-<td>list of strings. E.g. <code>"/dev/dri/"</code>; passed to docker</td>
+<td>optional. List of devices exposed to the container; e.g. <code>/dev/dri/</code></td>
 </tr>
 <tr>
 <td><code>privileged</code></td>
-<td>bool; default <code>false</code>. Needed for picotool USB access</td>
+<td>optional. Privileged mode; default <code>false</code>.</td>
 </tr>
 <tr>
 <td><code>ssh</code></td>
-<td>map <code>{copy_from, copy_to, format}</code>. Inject SSH keys; <code>format: "id_ed25519"</code> etc.; with only <code>format</code>, the key is mounted from the default location for git ops</td>
+<td>optional. Inject SSH key to container. <code>{copy_from, copy_to, format}</code>.</td>
 </tr>
 <tr>
 <td><code>only</code></td>
-<td>string tag. Step runs ONLY via <code>microCI -O &lt;tag&gt;</code>; otherwise skipped in normal runs</td>
+<td>optional. Step runs ONLY via <code>microCI -O &lt;tag&gt;</code>; otherwise skipped in normal runs</td>
 </tr>
 </tbody>
 </table>

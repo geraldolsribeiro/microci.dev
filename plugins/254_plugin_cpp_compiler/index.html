@@ -1294,51 +1294,51 @@ to every plugin and are documented once in the shared snippet so each plugin pag
 <tbody>
 <tr>
 <td><code>name</code></td>
-<td>string; required. Shown by <code>microCI -l</code>, used in logs</td>
+<td>required. Step name shown by <code>microCI -l</code>, used in logs</td>
 </tr>
 <tr>
 <td><code>description</code></td>
-<td>string. Free text, stored in the observability db</td>
+<td>optional. Step description</td>
 </tr>
 <tr>
 <td><code>docker</code></td>
-<td>string; default global <code>docker:</code> or <code>debian:stable-slim</code>. Image used for the step container</td>
+<td>optional. Docker image used by the step.</td>
 </tr>
 <tr>
 <td><code>network</code></td>
-<td><code>none</code> | <code>bridge</code> | <code>host</code>; default <code>none</code>. <code>bridge</code>/<code>host</code> when the step needs network (fetch, apt, git push)</td>
+<td>optional. Network visibility. <code>none</code> | <code>bridge</code> | <code>host</code>; default <code>none</code>.</td>
 </tr>
 <tr>
 <td><code>run_as</code></td>
-<td><code>root</code> | <code>user</code>; default <code>user</code> in templates. User id inside the container</td>
+<td>optional. User id inside the container. <code>root</code> | <code>user</code>; default <code>user</code>.</td>
 </tr>
 <tr>
 <td><code>uid</code> / <code>gid</code></td>
-<td>string; default host <code>$(id -u)</code> / <code>$(id -g)</code>. Custom ownership for outputs</td>
+<td>optional. Custom ownership for outputs. Default host <code>$(id -u)</code> / <code>$(id -g)</code>.</td>
 </tr>
 <tr>
 <td><code>envs</code></td>
-<td>map. Values may reference <code>${VAR}</code> from <code>.env</code>, <code>.env.yml</code> or <code>$HOME/.microCI.env</code></td>
+<td>optional. Environment variables. Values may reference <code>${VAR}</code> from files: <code>.env</code>, <code>.env.yml</code> or <code>$HOME/.microCI.env</code></td>
 </tr>
 <tr>
 <td><code>volumes</code></td>
-<td>list of <code>{source, destination, mode}</code>. <code>mode: rw</code> (or ro); host paths mounted in the container</td>
+<td>optional. List of <code>{source, destination, mode}</code>. Host paths mounted in the container. <code>mode:</code> shall be <code>rw</code> or <code>ro</code>.</td>
 </tr>
 <tr>
 <td><code>devices</code></td>
-<td>list of strings. E.g. <code>"/dev/dri/"</code>; passed to docker</td>
+<td>optional. List of devices exposed to the container; e.g. <code>/dev/dri/</code></td>
 </tr>
 <tr>
 <td><code>privileged</code></td>
-<td>bool; default <code>false</code>. Needed for picotool USB access</td>
+<td>optional. Privileged mode; default <code>false</code>.</td>
 </tr>
 <tr>
 <td><code>ssh</code></td>
-<td>map <code>{copy_from, copy_to, format}</code>. Inject SSH keys; <code>format: "id_ed25519"</code> etc.; with only <code>format</code>, the key is mounted from the default location for git ops</td>
+<td>optional. Inject SSH key to container. <code>{copy_from, copy_to, format}</code>.</td>
 </tr>
 <tr>
 <td><code>only</code></td>
-<td>string tag. Step runs ONLY via <code>microCI -O &lt;tag&gt;</code>; otherwise skipped in normal runs</td>
+<td>optional. Step runs ONLY via <code>microCI -O &lt;tag&gt;</code>; otherwise skipped in normal runs</td>
 </tr>
 </tbody>
 </table>
