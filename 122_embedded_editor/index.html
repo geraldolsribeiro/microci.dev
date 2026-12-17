@@ -1018,7 +1018,8 @@
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>microCI<span class="w"> </span>--editor
 </code></pre></div>
 <p>starts a local HTTP server and opens the editor in your browser at
-<a href="http://127.0.0.1:10000">http://127.0.0.1:10000</a>. Press Ctrl-C to stop the server.</p>
+<a href="http://127.0.0.1:10000">http://127.0.0.1:10000</a>. Press Ctrl-C — or open
+<a href="http://127.0.0.1:10000/stop">http://127.0.0.1:10000/stop</a> in the browser — to stop the server.</p>
 <p>The editor UI is the <a href="https://github.com/geraldolsribeiro/microci-editor">microci-editor</a>
 project, a standalone single-file web application that edits <code>.microCI.yml</code>
 pipelines. Its latest release (<code>index.html</code>) is embedded into the microCI
@@ -1048,7 +1049,8 @@ build is reproducible and offline.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li>The server binds to <code>127.0.0.1:10000</code> only — it is not reachable from other
-  machines, and there is no authentication or HTTPS.</li>
+  machines, and there is no authentication or HTTPS. Anyone who can reach the
+  loopback port can stop the server via <code>/stop</code>.</li>
 <li>The port is fixed; it is not configurable yet.</li>
 <li>The editor runs in standalone mode (browser-local drafts). The
   <a href="https://github.com/geraldolsribeiro/microci-editor">microci-editor</a>
