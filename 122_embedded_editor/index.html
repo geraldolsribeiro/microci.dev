@@ -253,6 +253,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#how-the-editor-talks-to-the-server">
+<span class="md-ellipsis">
+      
+        How the editor talks to the server
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#where-the-ui-comes-from">
 <span class="md-ellipsis">
       
@@ -989,6 +998,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#how-the-editor-talks-to-the-server">
+<span class="md-ellipsis">
+      
+        How the editor talks to the server
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#where-the-ui-comes-from">
 <span class="md-ellipsis">
       
@@ -1017,8 +1035,9 @@
 <p>microCI ships with a built-in web editor for your pipelines. Running</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>microCI<span class="w"> </span>--editor
 </code></pre></div>
-<p>starts a local HTTP server and opens the editor in your browser at
-<a href="http://127.0.0.1:10000">http://127.0.0.1:10000</a>. Press Ctrl-C — or open
+<p>starts a local HTTP server and serves the editor at
+<a href="http://127.0.0.1:10000">http://127.0.0.1:10000</a> — open it in your browser. Pass <code>-i file.yml</code> to
+edit a specific pipeline (<code>.microCI.yml</code> by default). Press Ctrl-C — or open
 <a href="http://127.0.0.1:10000/stop">http://127.0.0.1:10000/stop</a> in the browser — to stop the server.</p>
 <p>The editor UI is the <a href="https://github.com/geraldolsribeiro/microci-editor">microci-editor</a>
 project, a standalone single-file web application that edits <code>.microCI.yml</code>
@@ -1032,11 +1051,48 @@ installation.</p>
   diagnostics.</li>
 <li>Keep every comment, anchor, alias and quoting style you did not touch:
   edits are applied to the YAML AST, never through a JSON round-trip.</li>
-<li>Keep drafts in your browser (<code>localStorage</code>); your pipeline never leaves
-  your machine.</li>
+<li>Keep drafts in your browser (<code>localStorage</code>) as a safety net.</li>
 </ul>
-<p>The editor does not run the pipeline — save the file and run
-<code>microCI | bash</code> as usual.</p>
+<p>The editor loads the pipeline file you pointed <code>--editor</code> at and <strong>saves
+back to it</strong>: saves are written atomically, and the previous content is kept
+next to it as a <code>.bak</code> file. The editor does not run the pipeline — save the
+file and run <code>microCI | bash</code> as usual.</p>
+<h2 id="how-the-editor-talks-to-the-server">How the editor talks to the server</h2>
+<p>The served page boots the editor in <em>embedded mode</em> through a bootstrap URL
+fragment, and the editor then uses a small JSON API served by the same
+process (the <a href="https://github.com/geraldolsribeiro/microci-editor/blob/main/docs/microci-integration.md">API v1 contract</a>
+from the microci-editor project):</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/v1/session</code></td>
+<td>Session info and save capabilities.</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/config</code></td>
+<td>The pipeline file as it is on disk, with an <code>ETag</code> revision.</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/config</code></td>
+<td>Conditional save; requires <code>If-Match</code> with the last known revision.</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/validate</code></td>
+<td>Permissive validation hook (the editor validates client side).</td>
+</tr>
+</tbody>
+</table>
+<p>Every request must carry the per-run session token in the
+<code>X-microCI-Token</code> header. Saves never overwrite blindly: if the file changed
+on disk since the editor loaded it, the server answers <code>412</code> with the current
+content, and the editor shows a conflict dialog instead of clobbering your
+edits.</p>
 <h2 id="where-the-ui-comes-from">Where the UI comes from</h2>
 <p>The embedded <code>index.html</code> is fetched from the
 <a href="https://github.com/geraldolsribeiro/microci-editor">microci-editor</a>
@@ -1049,13 +1105,12 @@ build is reproducible and offline.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li>The server binds to <code>127.0.0.1:10000</code> only — it is not reachable from other
-  machines, and there is no authentication or HTTPS. Anyone who can reach the
-  loopback port can stop the server via <code>/stop</code>.</li>
+  machines, and there is no HTTPS. The session token is served on the same
+  loopback page, so anyone who can reach the port can read and write the
+  pipeline file or stop the server via <code>/stop</code>.</li>
 <li>The port is fixed; it is not configurable yet.</li>
-<li>The editor runs in standalone mode (browser-local drafts). The
-  <a href="https://github.com/geraldolsribeiro/microci-editor">microci-editor</a>
-  project also defines an embedded mode with a server-side config API, which
-  is not implemented by <code>microCI --editor</code> yet.</li>
+<li>If the pipeline file does not exist, the editor starts read-only (it can
+  still edit and download a draft).</li>
 </ul>
 </article>
 </div>
