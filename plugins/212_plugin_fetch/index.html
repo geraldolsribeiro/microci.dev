@@ -1332,7 +1332,7 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 <ul>
 <li>Use <code>ssh.copy_from</code> / <code>ssh.copy_to</code> (in the step) when fetching from SSH-based Git repositories.</li>
 <li><code>git_archive</code> over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository is shallow-fetched and the files are extracted locally, so the server does not need to support <code>git archive --remote</code>.</li>
-<li><code>ssh://</code> URLs use the host name as written; when that name is a Host alias in <code>~/.ssh/config</code> (e.g. <code>Host gitolite</code>), the file is injected into the container via <code>ssh.copy_from</code> and honored through <code>GIT_SSH_COMMAND</code>.</li>
+<li><code>ssh://</code> URLs only need the host as written: the user, IP (and identity) are guessed from the Host block in <code>~/.ssh/config</code> (e.g. <code>Host gitolite</code> with <code>User</code>/<code>HostName</code>), so passing <code>.ssh</code> into the step (<code>ssh.copy_from</code>) is enough to reach gitolite or any unknown domain.</li>
 <li>Use <code>token</code> for HTTPS-authenticated access to private repositories.</li>
 <li>Use <code>offline</code> to support deterministic or disconnected builds.</li>
 <li>Set <code>strip-components</code> when the archive contains nested directories you want to flatten.</li>
