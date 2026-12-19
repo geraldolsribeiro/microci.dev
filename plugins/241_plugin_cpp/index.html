@@ -749,6 +749,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#ssh-access-ssh">
+<span class="md-ellipsis">
+      
+        SSH access (ssh:)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#conditional-steps-if">
 <span class="md-ellipsis">
       
@@ -1187,6 +1196,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#ssh-access-ssh">
+<span class="md-ellipsis">
+      
+        SSH access (ssh:)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#conditional-steps-if">
 <span class="md-ellipsis">
       
@@ -1368,7 +1386,7 @@ to every plugin and are documented once in the shared snippet so each plugin pag
 </tr>
 <tr>
 <td><code>ssh</code></td>
-<td>optional. Inject SSH key to container. <code>{copy_from, copy_to, format}</code>.</td>
+<td>optional. Inject the host <code>~/.ssh</code> into the container for SSH-based operations. See <a href="#ssh-access">SSH access</a>.</td>
 </tr>
 <tr>
 <td><code>only</code></td>
@@ -1380,6 +1398,40 @@ to every plugin and are documented once in the shared snippet so each plugin pag
 </tr>
 </tbody>
 </table>
+<h4 id="ssh-access-ssh">SSH access (<code>ssh:</code>)</h4>
+<p>The <code>ssh</code> field injects the host <code>~/.ssh</code> directory into the container so operations
+inside the step can authenticate over SSH (e.g. the <code>fetch</code> plugin with <code>ssh://</code> URLs,
+or <code>bash</code> steps that push through SSH).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>copy_from</code></td>
+<td>Host directory to inject (usually <code>${HOME}/.ssh</code>). With it, <code>GIT_SSH_COMMAND</code> uses the injected <code>config</code> and <code>known_hosts</code> (<code>-F /.microCI_ssh/config</code>), so Host aliases, users and IPs resolve exactly as on the host.</td>
+</tr>
+<tr>
+<td><code>copy_to</code></td>
+<td>Optional. Copies the injected files to this container directory (e.g. <code>/root/.ssh</code>). Use it when a tool ignores <code>GIT_SSH_COMMAND</code>; the path must be the SSH directory of the user running the command inside the container.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>Private key file name inside <code>copy_from</code>, used by <code>GIT_SSH_COMMAND</code>. Default <code>id_rsa</code> (e.g. <code>id_ed25519</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>The host needs a <code>~/.ssh/config</code> file (microCI checks it at startup); it is where Host
+  aliases like <code>Host gitolite</code> (with <code>User</code>/<code>HostName</code>/<code>IdentityFile</code>) are defined.</li>
+<li>To fetch <code>ssh://gitolite/...</code> style URLs, <code>copy_from</code> alone is enough: the alias is
+  resolved from the injected <code>~/.ssh/config</code> through <code>GIT_SSH_COMMAND</code>, independently of
+  the user running <code>git</code> inside the container.</li>
+</ul>
 <h4 id="conditional-steps-if">Conditional steps (<code>if</code>)</h4>
 <p>The <code>if:</code> property evaluates at runtime: when the condition is false the step is
 recorded as <strong>skipped</strong> (same JSON status as <code>plugin.name: skip</code>) and the pipeline
