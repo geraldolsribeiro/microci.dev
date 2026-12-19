@@ -1263,6 +1263,7 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 <li><strong>Extract files from a Git archive</strong> — download a repository archive and extract only the required paths. Useful for a small subset of a large repository.</li>
 <li><strong>Fetch from GitHub repositories</strong> — download source content from GitHub using a branch, tag, or offline archive. Useful for reproducible dependency retrieval.</li>
 <li><strong>Private repositories</strong> — authenticate with SSH keys or tokens when downloading protected content.</li>
+<li><strong>SSH Git servers, including gitolite</strong> — fetch from any Git server reachable over SSH, such as <code>ssh://gitolite/intmain/GrDateTime</code> with the host name resolved by private DNS; repositories are shallow-fetched locally, so servers without <code>git-upload-archive</code> support work too.</li>
 <li><strong>Offline fallback</strong> — use a local archive when network access is unavailable. Useful for air-gapped or cached builds.</li>
 <li><strong>Path filtering and globbing</strong> — extract specific files using path patterns such as <code>include/*.h</code> or <code>lib/*.so</code>.</li>
 </ul>
@@ -1291,7 +1292,7 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 </tr>
 <tr>
 <td><code>items[].git_archive</code></td>
-<td>string, conditional. Git repository URL to archive and extract.</td>
+<td>string, conditional. Git repository URL to archive and extract (HTTPS, SSH <code>git@host:path</code>, or <code>ssh://host/path</code>).</td>
 </tr>
 <tr>
 <td><code>items[].url</code></td>
@@ -1330,6 +1331,8 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 <h3 id="configuration-notes">Configuration notes</h3>
 <ul>
 <li>Use <code>ssh.copy_from</code> / <code>ssh.copy_to</code> (in the step) when fetching from SSH-based Git repositories.</li>
+<li><code>git_archive</code> over SSH works with any Git server (gitolite, GitLab, Gitea, ...): the repository is shallow-fetched and the files are extracted locally, so the server does not need to support <code>git archive --remote</code>.</li>
+<li><code>ssh://</code> URLs use the host name as written; pair them with <code>network: host</code> (the default for this plugin) so private DNS entries resolve inside the container.</li>
 <li>Use <code>token</code> for HTTPS-authenticated access to private repositories.</li>
 <li>Use <code>offline</code> to support deterministic or disconnected builds.</li>
 <li>Set <code>strip-components</code> when the archive contains nested directories you want to flatten.</li>
@@ -1358,7 +1361,11 @@ Use it when a pipeline needs assets that live outside the repository (build depe
 <a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test/help.txt</span>
 <a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://raw.githubusercontent.com/adishavit/argh/master/argh.h</span>
 <a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/tmp/include</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">github</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adishavit/argh master</span>
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">git_archive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssh://gitolite/intmain/Common</span><span class="w"> </span><span class="c1"># gitolite server, host resolved by private DNS</span>
+<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./</span>
+<a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="w">          </span><span class="nt">files</span><span class="p">:</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AGENTS_COMMON.md</span>
+<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">github</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adishavit/argh master</span>
 </code></pre></div>
 <h2 id="usage-guidance">Usage guidance</h2>
 <ul>
